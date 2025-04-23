@@ -1,0 +1,49 @@
+# === Dependências Node ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# === Ambiente ===
+.env
+.env.*.local
+
+# === Pastas de build ===
+dist/
+build/
+out/
+release/
+__tests__/
+coverage/
+
+# === Artefatos do Electron Builder ===
+*.exe
+*.dmg
+*.AppImage
+*.rpm
+*.deb
+
+# === Arquivos de empacotamento ===
+*.asar
+*.asar.unpacked
+
+# === Logs do Electron ===
+*.log
+logs/
+electron-debug.log
+
+# === Configurações de IDE ===
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# === Arquivos de sistema operacional ===
+.DS_Store
+Thumbs.db
+
+# === Outros ===
+*.tgz
+*.zip
+*.7z
