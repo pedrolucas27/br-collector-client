@@ -1,7 +1,8 @@
-import { app, shell, BrowserWindow, ipcMain } from 'electron'
+import { electronApp, is, optimizer } from '@electron-toolkit/utils'
+import { app, BrowserWindow, ipcMain, shell } from 'electron'
 import { join } from 'path'
-import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import icon from '../../resources/icon.png?asset'
+
+import { connect, disconnect, getItemProperties, listServers, readCurrentValue } from './grpc_client'
 
 function createWindow() {
   // Create the browser window.
@@ -10,7 +11,6 @@ function createWindow() {
     height: 670,
     show: false,
     autoHideMenuBar: true,
-    ...(process.platform === 'linux' ? { icon } : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false
@@ -70,5 +70,24 @@ app.on('window-all-closed', () => {
   }
 })
 
-// In this file you can include the rest of your app's specific main process
-// code. You can also put them in separate files and require them here.
+// gRPC Calls
+ipcMain.handle("grpc:list-servers", async (__, hostname) => {
+  return await listServers(hostname);
+});
+
+ipcMain.handle("grpc:connect", async (__, hostname, server) => {
+  return await connect(hostname, server);
+});
+
+ipcMain.handle("grpc:read-current-value", async (__, connectionId, tag) => {
+  return await readCurrentValue(connectionId, tag);
+});
+
+ipcMain.handle("grpc:get-item-properties", async (__, connectionId, tag) => {
+  return await getItemProperties(connectionId, tag);
+});
+
+ipcMain.handle("grpc:disconnect", async (__, connectionId) => {
+  return await disconnect(connectionId);
+});
+
