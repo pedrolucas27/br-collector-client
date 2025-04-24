@@ -1,5 +1,6 @@
-appId: com.electron.app
-productName: br-collector-client
+appId: lii.imd.ufrn.br
+productName: Cliente BR-Collector
+icon: ./resources/07cc6f9a-b240-4196-b1c6-a028f6343410-0.png
 directories:
   buildResources: build
 files:

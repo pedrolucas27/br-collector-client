@@ -1,7 +1,7 @@
 {
   "name": "br-collector-client",
   "version": "1.0.0",
-  "description": "An Electron application with React",
+  "description": "Cliente da nova versão do Br-Collector.",
   "main": "./out/main/index.js",
   "author": "LII/UFRN",
   "license": "MIT",
