@@ -1,20 +1,23 @@
-import { electronApp, is, optimizer } from '@electron-toolkit/utils'
-import { app, BrowserWindow, ipcMain, shell } from 'electron'
-import { join } from 'path'
+import { electronApp, is, optimizer } from '@electron-toolkit/utils';
+import { app, BrowserWindow, ipcMain, shell } from 'electron';
+import { join, resolve } from 'path';
 
-import { connect, disconnect, getItemProperties, listServers, readCurrentValue } from './grpc_client'
+import { connect, disconnect, getItemProperties, listServers, readCurrentValue } from './grpc_client';
 
 function createWindow() {
+  const devIconPath = resolve(__dirname, '..', '..', 'resources', 'br-collector.ico');
+
   // Create the browser window.
   const mainWindow = new BrowserWindow({
     width: 900,
     height: 670,
     show: false,
     autoHideMenuBar: true,
+    icon: devIconPath,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false
-    }
+    },
   })
 
   mainWindow.on('ready-to-show', () => {
