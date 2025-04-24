@@ -1,13 +1,11 @@
-const { contextBridge, ipcRenderer } = require("electron");
+const { contextBridge, ipcRenderer } = require('electron')
 
-contextBridge.exposeInMainWorld("grpc", {
-  listServers: (hostname) => ipcRenderer.invoke("grpc:list-servers", hostname),
-  connect: (hostname, server) =>
-    ipcRenderer.invoke("grpc:connect", hostname, server),
+contextBridge.exposeInMainWorld('grpc', {
+  listServers: (hostname) => ipcRenderer.invoke('grpc:list-servers', hostname),
+  connect: (hostname, server) => ipcRenderer.invoke('grpc:connect', hostname, server),
   readCurrentValue: (connectionId, tag) =>
-    ipcRenderer.invoke("grpc:read-current-value", connectionId, tag),
+    ipcRenderer.invoke('grpc:read-current-value', connectionId, tag),
   getItemProperties: (connectionId, tag) =>
-    ipcRenderer.invoke("grpc:get-item-properties", connectionId, tag),
-  disconnect: (connectionId) =>
-    ipcRenderer.invoke("grpc:disconnect", connectionId),
-});
+    ipcRenderer.invoke('grpc:get-item-properties', connectionId, tag),
+  disconnect: (connectionId) => ipcRenderer.invoke('grpc:disconnect', connectionId)
+})
