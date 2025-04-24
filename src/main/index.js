@@ -5,7 +5,7 @@ import { join, resolve } from 'path';
 import { connect, disconnect, getItemProperties, listServers, readCurrentValue } from './grpc_client';
 
 function createWindow() {
-  const devIconPath = resolve(__dirname, '..', '..', 'resources', 'br-collector.ico');
+  const iconPath = resolve(__dirname, '..', '..', 'resources', 'br-collector.ico');
 
   // Create the browser window.
   const mainWindow = new BrowserWindow({
@@ -13,7 +13,7 @@ function createWindow() {
     height: 670,
     show: false,
     autoHideMenuBar: true,
-    icon: devIconPath,
+    icon: iconPath,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false
@@ -42,8 +42,10 @@ function createWindow() {
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
+  app.setName('Cliente BR-Collector');
+
   // Set app user model id for windows
-  electronApp.setAppUserModelId('com.electron')
+  electronApp.setAppUserModelId('lii.imd.ufrn.br')
 
   // Default open or close DevTools by F12 in development
   // and ignore CommandOrControl + R in production.

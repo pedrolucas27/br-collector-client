@@ -16,10 +16,8 @@ const App = () => {
   const [currentConnection, setCurrentConnection] = useState('')
 
   useEffect(() => {
-    if (tabs.length > 0 && !currentConnection) {
-      setCurrentConnection(tabs[0].key)
-    }
-  }, [currentConnection, tabs])
+    updateCurrentTabAfterAction()
+  }, [tabs])
 
   const loadServers = async () => {
     try {
@@ -42,8 +40,7 @@ const App = () => {
 
       if (connectionid) {
         setConnections((conns) => ({ ...conns, [connectionid]: { server: serverName } }))
-
-        setTabs((tabs) => [...tabs, { key: connectionid, tab: serverName }])
+        setTabs(prev => [...prev, { key: connectionid, tab: serverName }])
       }
     } catch (error) {
       console.log(error)
@@ -70,6 +67,14 @@ const App = () => {
         setConnections(temp)
         setTabs(newTabs)
       }
+    }
+  }
+
+  const updateCurrentTabAfterAction = () => {
+    if (tabs.length > 0) {
+      setCurrentConnection(tabs[tabs.length - 1].key)
+    } else {
+      setCurrentConnection('')
     }
   }
 
