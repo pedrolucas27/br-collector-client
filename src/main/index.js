@@ -3,6 +3,7 @@ import { app, BrowserWindow, ipcMain, shell } from 'electron';
 import { join, resolve } from 'path';
 
 import { connect, disconnect, getItemProperties, listServers, readCurrentValue } from './grpc_client';
+import { listBRCollectorServices } from './windows_client';
 
 function createWindow() {
   const iconPath = resolve(__dirname, '..', '..', 'resources', 'br-collector.ico');
@@ -95,4 +96,13 @@ ipcMain.handle("grpc:get-item-properties", async (__, connectionId, tag) => {
 ipcMain.handle("grpc:disconnect", async (__, connectionId) => {
   return await disconnect(connectionId);
 });
+
+// Windows calls
+ipcMain.handle("windows:list-brc", async (__, host = "localhost") => {
+  return new Promise((resolve) => {
+    listBRCollectorServices((services) => {
+      resolve(services);
+    });
+  });
+})
 

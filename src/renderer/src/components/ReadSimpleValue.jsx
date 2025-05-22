@@ -6,7 +6,7 @@ const ReadSimpleValue = ({ connectionId }) => {
 
   const read = async ({ tag }) => {
     try {
-      const { value } = await window.grpc.readCurrentValue(connectionId, tag);
+      const { value } = await window.call.readCurrentValue(connectionId, tag);
       setResponse(value)
     } catch (error) {
       message.error("Houve um erro na leitura do valor.")

@@ -18,15 +18,16 @@
     "build:linux": "npm run build && electron-builder --linux"
   },
   "dependencies": {
+    "@electron-toolkit/preload": "^3.0.1",
+    "@electron-toolkit/utils": "^4.0.0",
     "@grpc/grpc-js": "^1.13.3",
     "@grpc/proto-loader": "^0.7.13",
+    "antd": "^5.24.8",
     "electron-squirrel-startup": "^1.0.1",
     "google-protobuf": "^3.21.4",
     "grpc_tools_node_protoc_ts": "^5.3.3",
     "grpc-tools": "^1.13.0",
-    "@electron-toolkit/preload": "^3.0.1",
-    "@electron-toolkit/utils": "^4.0.0",
-    "antd": "^5.24.8"
+    "node-windows": "^1.0.0-beta.8"
   },
   "devDependencies": {
     "@electron-toolkit/eslint-config": "^2.0.0",

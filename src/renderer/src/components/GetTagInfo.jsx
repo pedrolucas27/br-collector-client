@@ -6,7 +6,7 @@ const GetTagInfo = ({ connectionId }) => {
 
   const getItemProperties = async ({ tag }) => {
     try {
-      const result = await window.grpc.getItemProperties(connectionId, tag);
+      const result = await window.call.getItemProperties(connectionId, tag);
       setResponse(result);
     } catch (error) {
       message.error("Houve um erro na leitura do valor.");

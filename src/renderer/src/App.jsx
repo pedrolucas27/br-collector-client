@@ -16,13 +16,22 @@ const App = () => {
   const [currentConnection, setCurrentConnection] = useState('')
 
   useEffect(() => {
+    async function loadSerivces() {
+      const result = await window.call.listBRCollectorServices("localhost")
+      console.log(result)
+    }
+
+    loadSerivces()
+  }, [])
+
+  useEffect(() => {
     updateCurrentTabAfterAction()
   }, [tabs])
 
   const loadServers = async () => {
     try {
       const hostname = form.getFieldValue('host')
-      const { nameList } = await window.grpc.listServers(hostname)
+      const { nameList } = await window.call.listServers(hostname)
 
       if (Array.isArray(nameList)) {
         setServers(() => nameList.map((server) => ({ value: server, label: server })))
@@ -36,7 +45,7 @@ const App = () => {
   const addConnection = async () => {
     try {
       const { host, serverName } = form.getFieldsValue()
-      const { connectionid } = await window.grpc.connect(host, serverName)
+      const { connectionid } = await window.call.connect(host, serverName)
 
       if (connectionid) {
         setConnections((conns) => ({ ...conns, [connectionid]: { server: serverName } }))
@@ -58,7 +67,7 @@ const App = () => {
 
   const disconnect = async () => {
     if (currentConnection) {
-      const result = await window.grpc.disconnect(currentConnection)
+      const result = await window.call.disconnect(currentConnection)
       if (result) {
         const newTabs = tabs.filter(({ key }) => key !== currentConnection)
         let temp = { ...connections }
