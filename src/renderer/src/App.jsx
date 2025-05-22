@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
 
 import { CheckOutlined, ReloadOutlined } from '@ant-design/icons'
-import { Alert, Button, Card, Col, Empty, Flex, Form, Input, message, Row, Select } from 'antd'
+import { Alert, Badge, Button, Card, Col, Empty, Flex, Form, Input, message, Row, Select, Typography } from 'antd'
 
+import ElementTree from './components/ElementTree'
 import GetTagInfo from './components/GetTagInfo'
 import ReadSimpleValue from './components/ReadSimpleValue'
 
 const App = () => {
   const [form] = Form.useForm()
+
+  const [collectors, setCollectors] = useState([])
+  const [currentCollector, setCurrentCollector] = useState()
 
   const [serves, setServers] = useState([])
   const [connections, setConnections] = useState({})
@@ -18,7 +22,7 @@ const App = () => {
   useEffect(() => {
     async function loadSerivces() {
       const result = await window.call.listBRCollectorServices("localhost")
-      console.log(result)
+      setCollectors(result)
     }
 
     loadSerivces()
@@ -96,15 +100,58 @@ const App = () => {
         return <ReadSimpleValue connectionId={currentConnection} />
       case 'DETAIL_ITEM':
         return <GetTagInfo connectionId={currentConnection} />
+      case 'VIEW_ELEMENTS':
+        return <ElementTree connectionId={currentConnection} />
       default:
         return <></>
     }
   }, [connections, currentConnection])
 
+
+  const brcollectorOptions = useMemo(() => {
+    return collectors.map(({ name, ports, status }) => ({ label: `${name} (${ports[0]['LocalPort']})`, value: `${name}:${ports[0]['LocalPort']}`, status }))
+  }, [collectors])
+
+  const onSelectBrCollector = (value) => {
+    const current = brcollectorOptions.find((brc) => brc.value === value);
+    if (current) {
+      setCurrentCollector(current)
+      if (current.status === 'Running') {
+        const [name, port] = current.value.split(":")
+        window.call.createGrpcClient('localhost', port, name)
+      }
+    }
+  }
+
   return (
     <div style={{ padding: 20 }}>
       <Flex vertical gap={20}>
-        <Card title="Conexão" variant="outlined">
+        <Card title="Br-Collector">
+          <Flex gap={30}>
+            <Flex gap={10} align='center'>
+              <label>Instância: </label>
+              <Select placeholder="Selecione uma instância do Br-Collector" options={brcollectorOptions} onSelect={onSelectBrCollector} style={{ width: 300 }} />
+            </Flex>
+            {currentCollector && (
+              <Flex vertical gap={10}>
+                <span><Typography.Text strong>Nome do Serviço:</Typography.Text> {currentCollector.value.split(":")[0]}</span>
+                <span><Typography.Text strong>Porta:</Typography.Text> {currentCollector.value.split(":")[1]}</span>
+                <span><Typography.Text strong>Estado:</Typography.Text> <Badge status='processing' text={currentCollector.status} /></span>
+              </Flex>
+            )}
+          </Flex>
+        </Card>
+
+        <Card
+          title="Servidores OPC"
+          variant="outlined"
+          tabList={[
+            {
+              tab: "DA",
+              key: "DA"
+            }
+          ]}
+        >
           <Form size="large" form={form}>
             <Row gutter={[12, 12]}>
               <Col span={8}>
@@ -167,6 +214,10 @@ const App = () => {
                     {
                       label: 'Detalhar item',
                       value: 'DETAIL_ITEM'
+                    },
+                    {
+                      label: 'Visualizar Elementos',
+                      value: 'VIEW_ELEMENTS'
                     }
                   ]}
                   style={{ width: 200 }}

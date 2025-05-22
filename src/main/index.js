@@ -2,7 +2,7 @@ import { electronApp, is, optimizer } from '@electron-toolkit/utils';
 import { app, BrowserWindow, ipcMain, shell } from 'electron';
 import { join, resolve } from 'path';
 
-import { connect, disconnect, getItemProperties, listServers, readCurrentValue } from './grpc_client';
+import { GRPCClient } from './grpc_client';
 import { listBRCollectorServices } from './windows_client';
 
 function createWindow() {
@@ -11,7 +11,7 @@ function createWindow() {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
     width: 900,
-    height: 670,
+    height: 800,
     show: false,
     autoHideMenuBar: true,
     icon: iconPath,
@@ -77,24 +77,34 @@ app.on('window-all-closed', () => {
 })
 
 // gRPC Calls
+let client = new GRPCClient();
+
+ipcMain.handle("grpc:create-client", async (__, host, port, serviceName) => {
+  client.setConfig(host, port);
+});
+
 ipcMain.handle("grpc:list-servers", async (__, hostname) => {
-  return await listServers(hostname);
+  return await client.listServers(hostname);
 });
 
 ipcMain.handle("grpc:connect", async (__, hostname, server) => {
-  return await connect(hostname, server);
+  return await client.connect(hostname, server);
 });
 
 ipcMain.handle("grpc:read-current-value", async (__, connectionId, tag) => {
-  return await readCurrentValue(connectionId, tag);
+  return await client.readCurrentValue(connectionId, tag);
 });
 
 ipcMain.handle("grpc:get-item-properties", async (__, connectionId, tag) => {
-  return await getItemProperties(connectionId, tag);
+  return await client.getItemProperties(connectionId, tag);
 });
 
 ipcMain.handle("grpc:disconnect", async (__, connectionId) => {
-  return await disconnect(connectionId);
+  return await client.disconnect(connectionId);
+});
+
+ipcMain.handle("grpc:browse-node", async (__, connectionId, node) => {
+  return await client.browseNode(connectionId, node);
 });
 
 // Windows calls
