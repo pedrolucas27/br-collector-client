@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld('call', {
     ipcRenderer.invoke('grpc:get-item-properties', connectionId, tag),
   disconnect: (connectionId) => ipcRenderer.invoke('grpc:disconnect', connectionId),
   browseNode: (connectionId, node) => ipcRenderer.invoke('grpc:browse-node', connectionId, node),
+  createGroup: (connectionId, groupName, percentDeadband, updateRate) => ipcRenderer.invoke('grpc:create-group', connectionId, groupName, percentDeadband, updateRate),
   listBRCollectorServices: (host) => ipcRenderer.invoke("windows:list-brc", host)
 })
 

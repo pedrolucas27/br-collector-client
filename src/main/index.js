@@ -107,6 +107,10 @@ ipcMain.handle("grpc:browse-node", async (__, connectionId, node) => {
   return await client.browseNode(connectionId, node);
 });
 
+ipcMain.handle("grpc:create-group", async (__, connectionId, groupName, percentDeadband, updateRate) => {
+  return await client.createGroup(connectionId, groupName, percentDeadband, updateRate);
+});
+
 // Windows calls
 ipcMain.handle("windows:list-brc", async (__, host = "localhost") => {
   return new Promise((resolve) => {

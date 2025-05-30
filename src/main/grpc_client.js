@@ -6,7 +6,9 @@ const {
   RequestItemId,
   RequestServer,
   RequestConnection,
-  RequestNode
+  RequestNode,
+  RequestGroup,
+  RequestGroupName
 } = require("../../resources/generated/rda_pb");
 
 class GRPCClient {
@@ -105,89 +107,36 @@ class GRPCClient {
       });
     });
   }
+
+  createGroup(connectionId, groupName, percentDeadband, updateRate){
+    return new Promise((resolve, reject) => {
+      const request = new RequestGroup();
+      request.setConnectionid(connectionId);
+      request.setGroupname(groupName);
+      request.setPercentdeadband(percentDeadband);
+      request.setUpdaterate(updateRate);
+
+      this.client.createGroup(request, (err, response) => {
+        if (err) return reject(err);
+        resolve(response.toObject());
+      });
+    });
+  }
+
+  startStream(connectionId, groupName, callback){
+    return new Promise((resolve, reject) => {
+      const request = new RequestGroupName();
+      request.setConnectionid(connectionId);
+      request.setGroupname(groupName);
+
+      this.client.startStream(request, (err, response) => {
+        if (err) return reject(err);
+        callback(response.toObject())
+        //resolve(response.toObject());
+      });
+    });
+  }
 }
-
-/*
-const client = new RDAClient("localhost:5050", credentials.createInsecure());
-
-const listServers = (hostname = "localhost") => {
-  return new Promise((resolve, reject) => {
-    const request = new RequestHost();
-    request.setHostname(hostname);
-
-    client.listServers(request, (err, response) => {
-      if (err) {
-        reject(err);
-      } else {
-        resolve(response.toObject());
-      }
-    });
-  });
-};
-
-const connect = (hostname, server) => {
-  return new Promise((resolve, reject) => {
-    const request = new RequestServer();
-    request.setHostname(hostname);
-    request.setServer(server);
-
-    client.connect(request, (err, response) => {
-      if (err) {
-        reject(err);
-      } else {
-        resolve(response.toObject());
-      }
-    });
-  });
-};
-
-const readCurrentValue = (connectionId, itemId) => {
-  return new Promise((resolve, reject) => {
-    const request = new RequestItemId();
-    request.setConnectionid(connectionId);
-    request.setItemid(itemId);
-
-    client.readCurrentValue(request, (err, response) => {
-      if (err) {
-        reject(err);
-      } else {
-        resolve(response.toObject());
-      }
-    });
-  });
-};
-
-const getItemProperties = (connectionId, itemId) => {
-  return new Promise((resolve, reject) => {
-    const request = new RequestItemId();
-    request.setConnectionid(connectionId);
-    request.setItemid(itemId);
-
-    client.getItemProperties(request, (err, response) => {
-      if (err) {
-        reject(err);
-      } else {
-        resolve(response.toObject());
-      }
-    });
-  });
-};
-
-const disconnect = (connectionId) => {
-  return new Promise((resolve, reject) => {
-    const request = new RequestConnection();
-    request.setConnectionid(connectionId);
-
-    client.disconnect(request, (err, response) => {
-      if (err) {
-        reject(err);
-      } else {
-        resolve(response.toObject());
-      }
-    });
-  });
-};
-*/
 
 export { GRPCClient };
 
