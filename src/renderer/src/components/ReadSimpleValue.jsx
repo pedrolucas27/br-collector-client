@@ -1,7 +1,11 @@
-import { Button, Descriptions, Form, Input, message, Typography } from "antd";
 import { useState } from "react";
 
+import { Button, Descriptions, Form, Input, message, Typography } from "antd";
+import ElementTree from './ElementTree';
+
 const ReadSimpleValue = ({ connectionId }) => {
+  const [form] = Form.useForm();
+
   const [response, setResponse] = useState();
 
   const read = async ({ tag }) => {
@@ -13,16 +17,21 @@ const ReadSimpleValue = ({ connectionId }) => {
     }
   }
 
+  const setTag = (tag) => {
+    form.setFieldValue("tag", tag)
+  }
+
   return (
     <>
       <Typography.Title level={4}>Parâmetros</Typography.Title>
-      <Form onFinish={read} layout="inline">
+      <Form onFinish={read} layout="inline" form={form}>
         <Form.Item label="Tag" name="tag" rules={[{ required: true, message: 'Digite uma tag' }]}>
           <Input />
         </Form.Item>
         <Form.Item>
           <Button type="primary" htmlType="submit">Ler</Button>
         </Form.Item>
+        <ElementTree connectionId={connectionId} onNodeClick={setTag} />
       </Form>
       {
         response && (

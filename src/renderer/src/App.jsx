@@ -3,7 +3,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { CheckOutlined, ReloadOutlined } from '@ant-design/icons'
 import { Alert, Badge, Button, Card, Col, Empty, Flex, Form, Input, message, Row, Select, Typography } from 'antd'
 
-import ElementTree from './components/ElementTree'
 import GetTagInfo from './components/GetTagInfo'
 import ReadSimpleValue from './components/ReadSimpleValue'
 
@@ -100,8 +99,6 @@ const App = () => {
         return <ReadSimpleValue connectionId={currentConnection} />
       case 'DETAIL_ITEM':
         return <GetTagInfo connectionId={currentConnection} />
-      case 'VIEW_ELEMENTS':
-        return <ElementTree connectionId={currentConnection} />
       default:
         return <></>
     }
@@ -214,10 +211,6 @@ const App = () => {
                     {
                       label: 'Detalhar item',
                       value: 'DETAIL_ITEM'
-                    },
-                    {
-                      label: 'Visualizar Elementos',
-                      value: 'VIEW_ELEMENTS'
                     }
                   ]}
                   style={{ width: 200 }}
