@@ -85,7 +85,7 @@ const ElementTree = ({ connectionId, onNodeClick }) => {
                         treeData={treeData}
                         loadData={onLoadData}
                         defaultExpandAll={false}
-                        onSelect={node => setSelectedNode(node)}
+                        onSelect={node => Array.isArray(node) ? setSelectedNode(node[0]) : node}
                     />
                 </Flex>
 

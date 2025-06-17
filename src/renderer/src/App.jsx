@@ -18,12 +18,17 @@ const App = () => {
 
   const [currentConnection, setCurrentConnection] = useState('')
 
-  useEffect(() => {
-    async function loadSerivces() {
+  async function loadSerivces() {
+    try {
       const result = await window.call.listBRCollectorServices("localhost")
       setCollectors(result)
+    } catch (error) {
+      console.error("Nenhum serviço encontrado.")
     }
 
+  }
+
+  useEffect(() => {
     loadSerivces()
   }, [])
 
@@ -106,7 +111,7 @@ const App = () => {
 
 
   const brcollectorOptions = useMemo(() => {
-    return collectors.map(({ name, ports, status }) => ({ label: `${name} (${ports[0]['LocalPort']})`, value: `${name}:${ports[0]['LocalPort']}`, status }))
+    return collectors.map(({ name, ports, status }) => ({ label: `${name} (${ports[0]?.['LocalPort']})`, value: `${name}:${ports[0]?.['LocalPort']}`, status }))
   }, [collectors])
 
   const onSelectBrCollector = (value) => {
@@ -128,6 +133,7 @@ const App = () => {
             <Flex gap={10} align='center'>
               <label>Instância: </label>
               <Select placeholder="Selecione uma instância do Br-Collector" options={brcollectorOptions} onSelect={onSelectBrCollector} style={{ width: 300 }} />
+              <Button type="primary" shape="circle" icon={<ReloadOutlined />} onClick={loadSerivces} />
             </Flex>
             {currentCollector && (
               <Flex vertical gap={10}>
@@ -170,8 +176,7 @@ const App = () => {
               <Col span={4} style={{ textAlign: 'right' }}>
                 <Form.Item>
                   <Button
-                    color="green"
-                    variant="solid"
+                    type='primary'
                     icon={<CheckOutlined />}
                     onClick={addConnection}
                   >
