@@ -11,13 +11,13 @@ function createWindow() {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
     width: 900,
-    height: 800,
+    height: 900,
     show: false,
     autoHideMenuBar: true,
     icon: iconPath,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
-      sandbox: false
+      //sandbox: false
     },
   })
 

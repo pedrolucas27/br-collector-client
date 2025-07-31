@@ -123,20 +123,33 @@ class GRPCClient {
     });
   }
 
-  startStream(connectionId, groupName, callback){
-    return new Promise((resolve, reject) => {
-      const request = new RequestGroupName();
-      request.setConnectionid(connectionId);
-      request.setGroupname(groupName);
+  startStream(connectionId, groupName, callback) {
+    const request = new RequestGroupName();
+    request.setConnectionid(connectionId);
+    request.setGroupname(groupName);
 
-      this.client.startStream(request, (err, response) => {
-        if (err) return reject(err);
-        callback(response.toObject())
-        //resolve(response.toObject());
-      });
+    const call = this.client.startStream(request);
+
+    call.on('data', (singleValue) => {
+      try {
+        callback(singleValue.toObject());
+      } catch (err) {
+        console.error('Erro ao processar dado recebido:', err.message);
+      }
+    });
+
+    call.on('error', (err) => {
+      console.error('Erro no fluxo gRPC:', err.message);
+    });
+
+    call.on('end', () => {
+      console.log('Stream encerrado pelo servidor.');
     });
   }
+
 }
 
 export { GRPCClient };
+
+
 
